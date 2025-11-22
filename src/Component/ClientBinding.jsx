@@ -6,7 +6,7 @@ import DataTable from 'react-data-table-component';
 const ClientBinding = () => {
     const [user, setUser] = useState([]);
     const [adduser,setAdduser] =useState({
-        
+
     })
     function getclient() {
         axios.get('http://208.109.34.247:8012/Client/GetAllClientDetails')
@@ -14,9 +14,27 @@ const ClientBinding = () => {
                 setUser(r.data.clientList);
             })
     }
+
+
     useEffect(() => {
         getclient()
     }, []);
+
+    function Handlechange(e){
+    setAdduser({...adduser,[e.target.name]:e.target.value})
+}
+
+function handleSubmit(e){
+    e.preventDefault()
+    
+
+    axios.post("http://208.109.34.247:8012/Client/InsertClient",adduser)
+    .then(res => {
+        console.log(res.data);
+        getclient()})
+
+    alert("data saved")
+}
 
     let col = [
         {
@@ -56,6 +74,12 @@ const ClientBinding = () => {
             selector: row => row.phoneNumber,
         },
         {
+            name: 'RemovedOn',
+            selector: row => row.removedOn,
+        }, {
+            name: 'removedRemarks',
+            selector: row => row.removedRemarks,
+        }, {
             name: 'Created By',
             selector: row => row.createdBy,
         }
@@ -64,6 +88,20 @@ const ClientBinding = () => {
 
     return (
         <div>
+            <form onSubmit={handleSubmit}>
+                <input type='text' name='clientName' onChange={Handlechange}/>
+                <input type='text' name='phone' onChange={Handlechange}/>
+                <input type='text' name='address' onChange={Handlechange}/>
+                <input type='text' name='gst' onChange={Handlechange}/>
+                <input type='text' name='website' onChange={Handlechange}/>
+                <input type='text' name='email' onChange={Handlechange}/>
+                <input type='text' name='contactPerson' onChange={Handlechange}/>
+                <input type='text' name='phoneNumber' onChange={Handlechange}/>
+                <input type='text' name='removedOn' onChange={Handlechange}/>
+                <input type='text' name='removedRemarks' onChange={Handlechange}/>
+                <input type='text' name='createdBy' nChange={Handlechange}/>
+                <button>Summit</button>
+            </form>
             <DataTable
             columns={col}
             data={user}/>
