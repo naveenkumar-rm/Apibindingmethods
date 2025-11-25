@@ -22,7 +22,7 @@ const ClientBinding = () => {
 
     function Handlechange(e){
     setAdduser({...adduser,[e.target.name]:e.target.value})
-}
+}   
 
 function handleSubmit(e){
     e.preventDefault()
@@ -77,7 +77,7 @@ function handleSubmit(e){
             name: 'RemovedOn',
             selector: row => row.removedOn,
         }, {
-            name: 'removedRemarks',
+            name: 'removedRemarks', 
             selector: row => row.removedRemarks,
         }, {
             name: 'Created By',
@@ -89,17 +89,17 @@ function handleSubmit(e){
     return (
         <div>
             <form onSubmit={handleSubmit}>
-                <input type='text' name='clientName' onChange={Handlechange}/>
-                <input type='text' name='phone' onChange={Handlechange}/>
-                <input type='text' name='address' onChange={Handlechange}/>
-                <input type='text' name='gst' onChange={Handlechange}/>
-                <input type='text' name='website' onChange={Handlechange}/>
-                <input type='text' name='email' onChange={Handlechange}/>
-                <input type='text' name='contactPerson' onChange={Handlechange}/>
-                <input type='text' name='phoneNumber' onChange={Handlechange}/>
-                <input type='text' name='removedOn' onChange={Handlechange}/>
-                <input type='text' name='removedRemarks' onChange={Handlechange}/>
-                <input type='text' name='createdBy' nChange={Handlechange}/>
+                <input type='text' placeholder='clientName' name='clientName' onChange={Handlechange}/>
+                <input type='text' placeholder='phone' name='phone' onChange={Handlechange}/>
+                <input type='text' placeholder='address' name='address' onChange={Handlechange}/>
+                <input type='text' placeholder='gst' name='gst' onChange={Handlechange}/>
+                <input type='text' placeholder='website' name='website' onChange={Handlechange}/>
+                <input type='text' placeholder='email' name='email' onChange={Handlechange}/>
+                <input type='text' placeholder='contactPerson'name='contactPerson' onChange={Handlechange}/>
+                <input type='text' placeholder='phoneNumber' name='phoneNumber' onChange={Handlechange}/>
+                <input type='text' placeholder='removedOn' name='removedOn' onChange={Handlechange}/>
+                <input type='text' placeholder='removedRemarks' name='removedRemarks' onChange={Handlechange}/>
+                <input type='text' placeholder='createdBy' name='createdBy' nChange={Handlechange}/>
                 <button>Summit</button>
             </form>
             <DataTable

@@ -1,0 +1,111 @@
+import axios from 'axios'
+import React, { useEffect, useState } from 'react'
+import { Button } from 'react-bootstrap';
+import DataTable from 'react-data-table-component'
+import Swal from "sweetalert2";
+
+
+const Studentdatamanagement = () => {
+    const [student, setStudent] = useState([])
+    const [addstudent, setaddStudent] = useState({})
+
+    function getStudent() {
+        axios.get('http://92.205.109.210:8051/api/getall')
+            .then((std) => {
+                setStudent(std.data.data)
+            })
+    }
+    function Handlechange(e) {
+        setaddStudent({ ...addstudent, [e.target.name]: e.target.value })
+    }
+    function Handlesubmit() {
+        axios.post('http://92.205.109.210:8051/api/create', addstudent)
+            .then((s) => {
+                console.log(s.data);
+                getStudent()
+            })
+        Swal.fire({
+            title: "Student Added",
+            icon: "success",
+            draggable: true
+        });
+    }
+
+   function DeleteStudent(studentId) {
+
+
+    axios.post(`http://92.205.109.210:8051/api/delete/${studentId}`)
+        .then(res => {
+            console.log("Deleted:", res.data);
+            Swal.fire({
+                title: "Student Deleted",
+                icon: "success",
+                draggable: true
+            });
+            getStudent();
+        });
+}
+
+
+    useEffect(() => {
+        getStudent()
+    }, [])
+
+    let col = [
+        {
+            name: 'name',
+            selector: row => row.name,
+        },
+        {
+            name: 'rollno',
+            selector: row => row.rollno,
+        },
+        {
+            name: 'year',
+            selector: row => row.year,
+        },
+        {
+            name: 'department',
+            selector: row => row.department,
+        },
+        {
+            name: 'gender',
+            selector: row => row.gender,
+        },
+        {
+            name: "Action",
+            cell: row => (
+            <button onClick={() => DeleteStudent(row.studentId)}>Delete</button>
+    )
+}
+
+
+    ]
+
+    return (
+        <div>
+            <form onSubmit={Handlesubmit}>
+                <input placeholder='_id' name='_id' onChange={Handlechange} />
+                <input placeholder='studentId' name='studentId' onChange={Handlechange} />
+                <input placeholder='name' name='name' onChange={Handlechange} />
+                <input placeholder='rollno' name='rollno' onChange={Handlechange} />
+                <input placeholder='year' name='year' onChange={Handlechange} />
+                <input placeholder='department' name='department' onChange={Handlechange} />
+                <input placeholder='gender' name='gender' onChange={Handlechange} />
+                <input placeholder='__v' name='__v' onChange={Handlechange} />
+                <button>ADD</button>
+            </form>
+
+            <DataTable
+                columns={col}
+                data={student}
+
+                pagination
+                highlightOnHover
+                selectableRows
+            />
+        </div>
+    )
+}
+
+export default Studentdatamanagement
