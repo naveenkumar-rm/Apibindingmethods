@@ -18,6 +18,10 @@ const Category = () => {
     function handleSubmit(e) {
         e.preventDefault()
 
+        if (edit) {
+            axios.post('')
+        }
+
         axios.post('http://208.109.34.247:8012/Category/InsertCategory', addcate)
             .then(res => {
                 console.log(res.data);
@@ -99,7 +103,7 @@ const Category = () => {
                 <input placeholder='category' name='category' value={addcate.category} onChange={handleChange} />
                 <input placeholder='description' name='description' value={addcate.description} onChange={handleChange} />
                 <input placeholder='createdBy' name='createdBy' value={addcate.createdBy} onChange={handleChange} />
-                <button>Add</button>
+                <Button type='submit'>ADD</Button>
             </form>
             <DataTable
                 columns={col}
