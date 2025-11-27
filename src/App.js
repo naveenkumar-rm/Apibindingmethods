@@ -6,6 +6,7 @@ import Studentdatamanagement from './Component/Studentdatamanagement';
 import Category from './Component/Category';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Navbar from './Component/Navbar';
+import StudentMarks from './Component/StudentMarks';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path='/Employeebinding' element={<Employeebinding/>}/>
         <Route path='/Category' element={<Category/>}/>
         <Route path='/Studentdatamanagement' element={<Studentdatamanagement/>}/>
+        <Route path='/StudentMarks' element={<StudentMarks/>}/>
         </Routes>
         </BrowserRouter>
     </div>

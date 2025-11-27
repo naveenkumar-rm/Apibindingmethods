@@ -18,10 +18,6 @@ const Category = () => {
     function handleSubmit(e) {
         e.preventDefault()
 
-        if (edit) {
-            axios.post('')
-        }
-
         axios.post('http://208.109.34.247:8012/Category/InsertCategory', addcate)
             .then(res => {
                 console.log(res.data);
