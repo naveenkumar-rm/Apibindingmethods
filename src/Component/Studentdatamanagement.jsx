@@ -7,11 +7,15 @@ import Swal from "sweetalert2";
 
 const Studentdatamanagement = () => {
 
-    // Modal
+    // Modal states
     const [show, setShow] = useState(false);
     const handleClose = () => setShow(false);
 
+    const [showMarksModal, setShowMarksModal] = useState(false);
+    const handleCloseMarks = () => setShowMarksModal(false);
+
     const [selectedStudent, setSelectedStudent] = useState(null);
+    const [marksData, setMarksData] = useState(null);
 
     const [student, setStudent] = useState([]);
 
@@ -114,6 +118,7 @@ const Studentdatamanagement = () => {
         setType(true);
     }
 
+    // Open Add Marks Modal
     const openMarkModal = (row) => {
         setSelectedStudent(row);
         setaddStudentmark({
@@ -125,6 +130,18 @@ const Studentdatamanagement = () => {
         });
 
         setShow(true);
+    }
+
+    // Open Show Marks Modal
+    const openShowMarksModal = (studentId) => {
+        axios.get(`http://92.205.109.210:8051/api/getbyidmark/${studentId}`)
+            .then((res) => {
+                setMarksData(res.data.data);
+                setShowMarksModal(true);
+            })
+            .catch(err => {
+                Swal.fire({ title: "Not Found", text: "No marks found!", icon: "error" });
+            });
     }
 
     useEffect(() => {
@@ -156,6 +173,14 @@ const Studentdatamanagement = () => {
             cell: row => (
                 <Button variant="primary" onClick={() => openMarkModal(row)}>Add Marks</Button>
             )
+        },
+        {
+            name: "Show Marks",
+            cell: row => (
+                <Button variant="success" onClick={() => openShowMarksModal(row.studentId)}>
+                    Show Marks
+                </Button>
+            )
         }
     ];
 
@@ -170,16 +195,16 @@ const Studentdatamanagement = () => {
                 <input placeholder='year' name='year' onChange={Handlechange} value={addstudent.year} required />
                 <input placeholder='department' name='department' onChange={Handlechange} value={addstudent.department} required />
                 <input placeholder='gender' name='gender' onChange={Handlechange} value={addstudent.gender} required />
-                
+
                 <button type="submit">{type ? "Update" : "Add"}</button>
                 <Link to="/StudentMarks"><button type="button">View all marks</button></Link>
             </form>
 
-            {/* MARKS MODAL */}
+            {/* ADD MARKS MODAL */}
             <Modal show={show} onHide={handleClose}>
                 <form onSubmit={addmark}>
                     <Modal.Header closeButton>
-                        <Modal.Title>Add Marks for {selectedStudent?.name}{selectedStudent?.studentId}</Modal.Title>
+                        <Modal.Title>Add Marks for {selectedStudent?.name} ({selectedStudent?.studentId})</Modal.Title>
                     </Modal.Header>
 
                     <Modal.Body style={{ textAlign: 'center' }}>
@@ -193,6 +218,24 @@ const Studentdatamanagement = () => {
                         <Button variant="primary" type='submit'>Save Marks</Button>
                     </Modal.Footer>
                 </form>
+            </Modal>
+
+            {/* SHOW MARKS MODAL */}
+            <Modal show={showMarksModal} onHide={handleCloseMarks}>
+                <Modal.Header closeButton>
+                    <Modal.Title>Marks for {marksData?.name}</Modal.Title>
+                </Modal.Header>
+
+                <Modal.Body style={{ textAlign: 'center' }}>
+                    <p><b>Subject 1:</b> {marksData?.subject1}</p>
+                    <p><b>Subject 2:</b> {marksData?.subject2}</p>
+                    <p><b>Subject 3:</b> {marksData?.subject3}</p>
+                    <p><b>Total:</b> {marksData?.total}</p>
+                </Modal.Body>
+
+                <Modal.Footer>
+                    <Button variant="secondary" onClick={handleCloseMarks}>Close</Button>
+                </Modal.Footer>
             </Modal>
 
             <DataTable columns={col} data={student} pagination highlightOnHover />
